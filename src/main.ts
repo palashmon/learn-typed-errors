@@ -1,13 +1,26 @@
+import { getInputValue, renderApp, setOutput } from "./app/render";
 import "./style.css";
+import { runThrowExample } from "./throw-example/runThrowExample";
 
-document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
-<section id="center">
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/main.ts</code> and save to test <code>HMR</code></p>
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
-`;
+const root = document.querySelector<HTMLDivElement>("#app")!;
 
-setupCounter(document.querySelector<HTMLButtonElement>("#counter")!);
+renderApp(root, [
+  {
+    label: "Throw: success",
+    onClick: async () => {
+      setOutput(await runThrowExample(getInputValue(), "success"));
+    },
+  },
+  {
+    label: "Throw: invalid input",
+    onClick: async () => {
+      setOutput(await runThrowExample("", "success"));
+    },
+  },
+  {
+    label: "Throw: network error",
+    onClick: async () => {
+      setOutput(await runThrowExample(getInputValue(), "network-error"));
+    },
+  },
+]);
